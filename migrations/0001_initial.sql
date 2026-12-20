@@ -1,0 +1,2 @@
+-- Initial Massiv Circle schema. Apply with: npx wrangler d1 execute massiv-circle-db --remote --file=schema.sql
+-- This file is the migration-history placeholder; schema.sql is the canonical initial import.

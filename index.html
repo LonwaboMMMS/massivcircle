@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c102f"><meta name="description" content="Massiv Circle — a social network built for everyone.">
+<meta property="og:title" content="Massiv Circle"><meta property="og:description" content="Find your people. Share your world.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/massiv-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css">
+<title>Massiv — Find your people</title>
+</head>
+<body>
+<div id="app">
+<header class="topbar"><a class="brand" href="/" aria-label="Massiv home"><img src="/assets/massiv-mark.svg" alt=""><span>massiv<span class="brand-dot">.</span></span></a><label class="searchbox"><span>⌕</span><input id="global-search" placeholder="Search Massiv" autocomplete="off"></label><div class="top-actions"><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">◐</button><button class="avatar avatar-small" id="top-avatar" aria-label="Your profile">M</button><button class="sign-in-link" id="top-auth">Sign in</button></div></header>
+<div class="layout">
+<aside class="sidebar left-sidebar"><div class="side-profile" id="side-profile"><div class="avatar">M</div><div><b>Welcome to Massiv</b><small>Your circle starts here</small></div></div>
+<nav class="main-nav" aria-label="Main navigation">
+<button class="nav-item active" data-view="home"><span>⌂</span>Home</button><button class="nav-item" data-view="explore"><span>✳</span>Explore</button><button class="nav-item" data-view="videos"><span>▷</span>Videos</button><button class="nav-item" data-view="communities"><span>◉</span>Communities</button><button class="nav-item" data-view="messages"><span>✉</span>Messages</button><button class="nav-item" data-view="notifications"><span>♡</span>Notifications</button><button class="nav-item" data-view="profile"><span>◎</span>Profile</button>
+</nav><button class="create-btn" id="sidebar-create">＋ Create post</button><div class="sidebar-bottom"><button class="nav-item" data-view="bookmarks"><span>⌑</span>Bookmarks</button><button class="nav-item" data-view="settings"><span>⚙</span>Settings</button><small>Massiv Circle · Built for everyone</small></div></aside>
+<main class="main-content"><div id="view-heading" class="view-heading"><div><p class="eyebrow">YOUR WORLD, YOUR PEOPLE</p><h1>Home</h1></div><div class="feed-tabs"><button class="feed-tab active" data-feed="for-you">For you</button><button class="feed-tab" data-feed="following">Following</button></div></div>
+<section id="stories" class="stories-panel"><div class="story add-story" id="add-story"><div class="story-ring"><span>＋</span></div><small>Your story</small></div><div class="story-placeholder"><div class="story-ring gradient-a">Z</div><small>zanele</small></div><div class="story-placeholder"><div class="story-ring gradient-b">K</div><small>kyle.m</small></div><div class="story-placeholder"><div class="story-ring gradient-c">L</div><small>lulu</small></div><div class="story-placeholder"><div class="story-ring gradient-d">S</div><small>studio.sa</small></div><div class="story-placeholder"><div class="story-ring gradient-e">T</div><small>thando</small></div></section>
+<section id="composer" class="composer card"><div class="composer-top"><div class="avatar" id="composer-avatar">M</div><button id="composer-open" class="composer-prompt">What's happening in your circle?</button></div><div class="composer-actions"><button data-compose="photo">▧ <span>Photo</span></button><button data-compose="video">▷ <span>Video</span></button><button data-compose="poll">▤ <span>Poll</span></button><button id="composer-submit" class="post-button">Create post</button></div></section>
+<section id="feed" class="feed-list" aria-live="polite"><div class="loading-card card">Loading your circle…</div></section>
+</main>
+<aside class="sidebar right-sidebar"><section class="welcome-card"><div class="welcome-orb"></div><p class="eyebrow">WELCOME TO THE CIRCLE</p><h2>Big energy.<br>Real connection.</h2><p>Discover people, ideas and communities that move you.</p><button id="welcome-join" class="light-button">Join Massiv <span>↗</span></button></section><section class="trending-block"><div class="section-title"><h3>Trending in your world</h3><span class="live-dot"></span></div><div class="trend"><small>South Africa · Trending</small><b>#MzansiCreative</b><span>2.4k posts</span></div><div class="trend"><small>Music · Trending</small><b>#NewMusicFriday</b><span>1.8k posts</span></div><div class="trend"><small>Culture · Rising</small><b>#MadeInAfrica</b><span>960 posts</span></div><button class="text-link" data-view="explore">Explore trends →</button></section><footer class="footer-links"><a href="/about">About</a><a href="/guidelines">Guidelines</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© 2026 Massiv Circle</span></footer></aside>
+</div>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="home">⌂<small>Home</small></button><button data-view="explore">✳<small>Explore</small></button><button class="mobile-create" id="mobile-create">＋</button><button data-view="notifications">♡<small>Activity</small></button><button data-view="profile">◎<small>Profile</small></button></nav>
+</div>
+<div class="modal-backdrop hidden" id="modal"><section class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div id="modal-content"></div></section></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/assets/app.js" defer></script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+</body></html>
