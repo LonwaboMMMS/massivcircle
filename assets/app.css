@@ -31,9 +31,6 @@
     scrollbar-color: #39436b transparent;
     padding: 0 5px 24px 0;
   }
-  .right-sidebar {
-    display: flex;
-  }
 }
 @media (max-width: 720px) {
   .layout {
