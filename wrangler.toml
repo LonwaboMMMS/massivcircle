@@ -1,10 +1,7 @@
 name = "massiv-circle"
 compatibility_date = "2026-12-21"
 pages_build_output_dir = "."
-# Create a D1 database in Cloudflare, then add its database_id below.
-# Keep separate D1 databases for preview/staging and production.
-[[d1_databases]]
-binding = "DB"
-database_name = "massiv-circle-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-migrations_dir = "migrations"
+
+# Configure the D1 binding in the Cloudflare Pages dashboard.
+# Add a database binding named DB after creating the D1 database.
+# No placeholder database_id is used here because Wrangler validates UUIDs.
