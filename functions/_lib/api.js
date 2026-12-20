@@ -12,7 +12,7 @@ function validUsername(s){return /^[a-zA-Z0-9_]{3,24}$/.test(s||'')}
 function validEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s||'')}
 async function auth(db,req){const token=parseCookies(req.headers.get('cookie')).massiv_session;if(!token)return null;const hash=await digest(token);return db.prepare("SELECT u.id AS user_id,u.email,u.status,p.id AS profile_id,p.username,p.display_name,p.profile_type FROM sessions s JOIN users u ON u.id=s.user_id JOIN profiles p ON p.user_id=u.id AND p.profile_type='personal' AND p.is_active=1 WHERE s.token_hash=? AND s.expires_at>? LIMIT 1").bind(hash,new Date().toISOString()).first()}
 function publicPost(row){return row}
-async function handleApi({request,env}){const db=env.DB;if(!db)return json({error:'Massiv database is not connected yet. Create a Cloudflare D1 database and bind it as DB, then run schema.sql.'},503);const url=new URL(request.url);const path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');const method=request.method;
+export async function handleApi({request,env}){const db=env.DB;if(!db)return json({error:'Massiv database is not connected yet. Create a Cloudflare D1 database and bind it as DB, then run schema.sql.'},503);const url=new URL(request.url);const path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');const method=request.method;
 if(method!=='GET'){const origin=request.headers.get('origin');if(origin&&origin!==url.origin)return json({error:'Invalid request origin.'},403)}
 try{
 if(path==='health'&&method==='GET'){await db.prepare('SELECT 1').first();return json({ok:true,service:'massiv-api'})}
