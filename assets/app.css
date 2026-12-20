@@ -3,3 +3,46 @@
 @media(max-width:1120px){.layout{grid-template-columns:205px minmax(400px,650px);max-width:930px}.right-sidebar{display:none}.brand{min-width:205px}}
 @media(max-width:720px){.topbar{height:62px;padding:0 15px;gap:12px}.brand{min-width:0;font-size:22px}.brand img{width:32px;height:32px}.searchbox{margin-left:auto;max-width:190px;height:38px}.top-actions{gap:7px}.icon-btn{font-size:17px}.layout{display:block;padding:19px 13px 92px}.left-sidebar{display:none}.view-heading h1{font-size:25px}.stories-panel{gap:13px}.composer{padding:13px}.composer-actions{padding-left:0;gap:4px}.composer-actions button:not(.post-button){font-size:10px;padding:6px 3px}.post-card{padding:14px}.mobile-nav{display:flex;position:fixed;z-index:30;bottom:0;left:0;right:0;justify-content:space-around;align-items:center;height:68px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#0c102fee;border-top:1px solid var(--line);backdrop-filter:blur(22px)}.mobile-nav button{border:0;background:none;color:var(--muted);font-size:21px;display:grid;justify-items:center;gap:2px;min-width:48px}.mobile-nav small{font-size:9px}.mobile-nav button.active{color:var(--blue)}.mobile-nav .mobile-create{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));color:white;font-size:27px;box-shadow:0 6px 20px #4d36b966}.modal{padding:24px 19px}.light-mode .mobile-nav{background:#fffffff0}}
 @media(min-width:721px) and (max-width:900px){.layout{grid-template-columns:62px minmax(400px,650px);gap:18px}.side-profile{justify-content:center}.side-profile>div:last-child,.nav-item:not(.active){font-size:0}.nav-item{justify-content:center;padding:13px 5px}.nav-item span{font-size:21px}.create-btn{font-size:0;padding:13px}.sidebar-bottom small{display:none}}
+
+
+/* Independent desktop column scrolling */
+@media (min-width: 721px) {
+  .layout {
+    height: calc(100vh - 76px);
+    overflow: hidden;
+    align-items: stretch;
+  }
+  .sidebar {
+    position: static;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #39436b transparent;
+    padding-bottom: 12px;
+  }
+  .main-content {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #39436b transparent;
+    padding: 0 5px 24px 0;
+  }
+  .right-sidebar {
+    display: flex;
+  }
+}
+@media (max-width: 720px) {
+  .layout {
+    height: auto;
+    overflow: visible;
+  }
+  .main-content {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+}
