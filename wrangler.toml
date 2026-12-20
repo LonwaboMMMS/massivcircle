@@ -1,5 +1,5 @@
 name = "massiv-circle"
-compatibility_date = "2026-12-21"
+compatibility_date = "2026-12-20"
 pages_build_output_dir = "."
 
 # Configure the D1 binding in the Cloudflare Pages dashboard.
